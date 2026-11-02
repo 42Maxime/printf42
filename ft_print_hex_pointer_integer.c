@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 14:41:22 by mafouche          #+#    #+#             */
-/*   Updated: 2026/11/02 16:58:58 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/11/02 17:06:47 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,11 +32,11 @@ int	ft_print_unsigned_decimal(unsigned int i)
 	return (1);
 }
 
-int	ft_print_hex(int n, char *base, char c)
+int	ft_print_hex(unsigned int n, char *base, char c)
 {
-	int		i;
-	int		j;
-	char	*base2;
+	unsigned int		i;
+	unsigned int		j;
+	char				*base2;
 
 	base2 = "0123456789ABCDEF";
 	i = ft_strlen(base);
@@ -56,9 +56,9 @@ int	ft_print_hex(int n, char *base, char c)
 	return (1);
 }
 
-int	ft_print_pointer(long long n, char *base)
+int	ft_print_pointer(unsigned long long n, char *base)
 {
-	long long		i;
+	unsigned long long		i;
 
 	i = ft_strlen(base);
 	if (n > i)
