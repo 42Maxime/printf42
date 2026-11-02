@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 14:46:19 by mafouche          #+#    #+#             */
-/*   Updated: 2026/11/02 12:21:50 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/11/02 13:57:58 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define FT_LIBFT_H
 
 # include <stdio.h>
+# include <unistd.h>
 # include <stdarg.h>
 # include "libft/libft.h"
 

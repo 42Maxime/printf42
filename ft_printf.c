@@ -6,12 +6,11 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 14:46:24 by mafouche          #+#    #+#             */
-/*   Updated: 2026/11/02 13:34:35 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/11/02 13:59:00 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h>
-#include <unistd.h>
+#include "ft_printf.h"
 
 int	write_temp_test(char *s)
 {
@@ -26,7 +25,7 @@ int	write_temp_test(char *s)
 	return (1);
 }
 
-void	parser_v2(char c)
+void	parser_v2(char c, ...)
 {
 	int	i;
 
@@ -34,7 +33,7 @@ void	parser_v2(char c)
 	if (c == 'c')
 		i = write_temp_test("[fonction pour afficher c]");
 	if (c == 's')
-		i = write_temp_test("[fonction pour afficher s]");
+		i = ft_print_string(va_arg(args, char *));
 	if (c == 'p')
 		i = write_temp_test("[fonction pour afficher p]");
 	if (c == 'd' || c == 'i')
@@ -62,7 +61,7 @@ int	ft_printf(const char *format, ...)
 	{
 		if (format[i] == '%')
 		{
-			parser_v2(format[i + 1]);
+			parser_v2(format[i + 1], args);
 			i++;
 		}
 		else
