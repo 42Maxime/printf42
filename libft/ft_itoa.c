@@ -1,0 +1,107 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_itoa.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/20 14:25:24 by mafouche          #+#    #+#             */
+/*   Updated: 2026/10/27 14:30:09 by mafouche         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+static int	aa_nbrlen(int n)
+{
+	int	len;
+
+	len = 0;
+	if (n <= 0)
+		len = 1;
+	while (n != 0)
+	{
+		n /= 10;
+		len++;
+	}
+	return (len);
+}
+
+static char	*aa_strcat(char c, char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i])
+		i++;
+	str[i] = c;
+	str[i + 1] = '\0';
+	return (str);
+}
+
+static char	*aa_putnumber(long n, char *str)
+{
+	char	c;
+
+	if (n < 0)
+	{
+		n = n * -1;
+		aa_strcat('-', str);
+	}
+	if (n > 9)
+		aa_putnumber(n / 10, str);
+	c = (n % 10) + '0';
+	aa_strcat(c, str);
+	return (str);
+}
+
+static char	*aa_create_int_min(char *str)
+{
+	str[0] = '-';
+	str[1] = '2';
+	str[2] = '1';
+	str[3] = '4';
+	str[4] = '7';
+	str[5] = '4';
+	str[6] = '8';
+	str[7] = '3';
+	str[8] = '6';
+	str[9] = '4';
+	str[10] = '8';
+	str[11] = '\0';
+	return (str);
+}
+
+char	*ft_itoa(int n)
+{
+	char	*str;
+	int		len;
+	long	w;
+
+	w = n;
+	len = aa_nbrlen(n);
+	str = malloc(sizeof(char) * (len + 1));
+	if (!str)
+		return (NULL);
+	if (w == -2147483648)
+	{
+		str = aa_create_int_min(str);
+		return (str);
+	}
+	str[0] = '\0';
+	str = aa_putnumber(w, str);
+	return (str);
+}
+
+/*int main(void)
+{
+	int	nbr;
+	char *str;
+	
+	nbr = -2063831678;
+	str = ft_itoa(nbr);
+	printf("%s", str);
+	free(str);
+	return (0);
+}
+*/
