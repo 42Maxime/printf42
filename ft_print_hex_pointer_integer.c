@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 14:41:22 by mafouche          #+#    #+#             */
-/*   Updated: 2026/11/02 16:36:54 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/11/02 16:58:58 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,5 +53,16 @@ int	ft_print_hex(int n, char *base, char c)
 			ft_print_hex(n / j, base2, c);
 		ft_putchar_fd(base2[n % j], 1);
 	}
+	return (1);
+}
+
+int	ft_print_pointer(long long n, char *base)
+{
+	long long		i;
+
+	i = ft_strlen(base);
+	if (n > i)
+		ft_print_pointer(n / i, base);
+	ft_putchar_fd(base[n % i], 1);
 	return (1);
 }

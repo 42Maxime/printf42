@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 14:46:24 by mafouche          #+#    #+#             */
-/*   Updated: 2026/11/02 16:42:20 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/11/02 16:59:20 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ void	parser_v2(char c, va_list *args)
 	if (c == 'p')
 	{
 		write(1, "0x", 2);
-		i = ft_print_hex(va_arg(*args, int), "0123456789abcdef", 'x');
+		i = ft_print_pointer(va_arg(*args, long long), "0123456789abcdef");
 	}
 	if (c == 'd' || c == 'i')
 		i = ft_print_integer(va_arg(*args, int));
