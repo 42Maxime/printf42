@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 14:41:22 by mafouche          #+#    #+#             */
-/*   Updated: 2026/11/02 17:06:47 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/11/02 18:06:43 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,21 +15,29 @@
 int	ft_print_integer(int i)
 {
 	char	*s;
-	
+	int		j;
+
+	j = 0;
 	s = ft_itoa(i);
 	ft_print_string(s);
+	while (s[i])
+		i++;
 	free(s);
-	return (1);
+	return (i);
 }
 
 int	ft_print_unsigned_decimal(unsigned int i)
 {
 	char	*s;
-	
+	int		j;
+
+	j = 0;
 	s = ft_itoa(i);
 	ft_print_string(s);
+	while (s[i])
+		i++;
 	free(s);
-	return (1);
+	return (i);
 }
 
 int	ft_print_hex(unsigned int n, char *base, char c)

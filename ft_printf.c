@@ -6,63 +6,65 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 14:46:24 by mafouche          #+#    #+#             */
-/*   Updated: 2026/11/02 17:07:55 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/11/02 18:21:05 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-void	parser_v2(char c, va_list *args)
+int	parser_v2(char c, va_list *args, int count)
 {
-	int	i;
-
-	i = 0;
 	if (c == 'c')
-		i = ft_print_char(va_arg(*args, int));
-	if (c == 's')
-		i = ft_print_string(va_arg(*args, char *));
-	if (c == 'p')
+		count += ft_print_char(va_arg(*args, int));
+	else if (c == 's')
+		count += ft_print_string(va_arg(*args, char *));
+	else if (c == 'p')
 	{
 		write(1, "0x", 2);
-		i = ft_print_pointer(va_arg(*args, unsigned long long), "0123456789abcdef");
+		count += ft_print_pointer(va_arg(*args, unsigned long long), "0123456789abcdef");
 	}
-	if (c == 'd' || c == 'i')
-		i = ft_print_integer(va_arg(*args, int));
-	if (c == 'u')
-		i = ft_print_unsigned_decimal(va_arg(*args, unsigned int));
-	if (c == 'x' || c == 'X')
-		i = ft_print_hex(va_arg(*args, unsigned int), "0123456789abcdef", c);
-	if (c == '%')
-		i = ft_print_percent('%');
-	else if (i <= 0)
+	else if (c == 'd' || c == 'i')
+		count += ft_print_integer(va_arg(*args, int));
+	else if (c == 'u')
+		count += ft_print_unsigned_decimal(va_arg(*args, unsigned int));
+	else if (c == 'x' || c == 'X')
+		count += ft_print_hex(va_arg(*args, unsigned int), "0123456789abcdef", c);
+	else if (c == '%')
+		count += ft_print_percent('%');
+	else
 	{
 		write(1, "%", 1);
+		count++;
 	}
+	return (count);
 }
 
 int	ft_printf(const char *format, ...)
 {
+	int	count;
 	unsigned int	i;
 	va_list 		args;
 
 	va_start(args, format);
 	i = 0;
+	count = 0;
 	while (format[i])
 	{
 		if (format[i] == '%')
 		{
-			parser_v2(format[i + 1], &args);
+			count += parser_v2(format[i + 1], &args, count);
 			i++;
 		}
 		else
 			write(1, &format[i], 1);
 		i++;
+		count++;
 	}
 	va_end(args);
-	return (0);
+	return (count);
 }
 
-int	main()
+/*int	main()
 {
 	char	s[] = "Maxime F";
 	char	c = '1';
@@ -87,4 +89,75 @@ int	main()
 	printf("{'%x'}\n", i);
 	printf("{'%X'}\n", i);
 	printf("{'%p'}\n", s);
-}
+
+	int a = printf("\nBonjour %s\n", s);
+	int b = ft_printf("\nBonjour %s\n", s);
+
+	printf("%d | %d", a, b);
+}*/
+
+/*int main(void)
+{
+	int ret_orig;
+	int ret_ft;
+
+	printf("=== DEBUT DES TESTS %%c ===\n\n");
+
+	// TEST 1
+	printf("[TEST 1]\n");
+	printf("Orig: |"); ret_orig = printf("%c", '0'); printf("|\n");
+	printf("User: |"); ret_ft = ft_printf("%c", '0'); printf("|\n");
+	printf("Retours -> Orig: %d | User: %d\n\n", ret_orig, ret_ft);
+
+	// TEST 2
+	printf("[TEST 2]\n");
+	printf("Orig: |"); ret_orig = printf(" %c ", '0'); printf("|\n");
+	printf("User: |"); ret_ft = ft_printf(" %c ", '0'); printf("|\n");
+	printf("Retours -> Orig: %d | User: %d\n\n", ret_orig, ret_ft);
+
+	// TEST 3 (Gestion de l'overflow / cast en unsigned char)
+	printf("[TEST 3]\n");
+	printf("Orig: |"); ret_orig = printf(" %c", '0' - 256); printf("|\n");
+	printf("User: |"); ret_ft = ft_printf(" %c", '0' - 256); printf("|\n");
+	printf("Retours -> Orig: %d | User: %d\n\n", ret_orig, ret_ft);
+
+	// TEST 4 (Gestion de l'overflow / cast en unsigned char)
+	printf("[TEST 4]\n");
+	printf("Orig: |"); ret_orig = printf("%c ", '0' + 256); printf("|\n");
+	printf("User: |"); ret_ft = ft_printf("%c ", '0' + 256); printf("|\n");
+	printf("Retours -> Orig: %d | User: %d\n\n", ret_orig, ret_ft);
+
+	// TEST 5 (Test avec le caractère nul \0 au milieu)
+	printf("[TEST 5]\n");
+	printf("Orig: |"); ret_orig = printf(" %c %c %c ", '0', 0, '1'); printf("|\n");
+	printf("User: |"); ret_ft = ft_printf(" %c %c %c ", '0', 0, '1'); printf("|\n");
+	printf("Retours -> Orig: %d | User: %d\n\n", ret_orig, ret_ft);
+
+	// TEST 6
+	printf("[TEST 6]\n");
+	printf("Orig: |"); ret_orig = printf(" %c %c %c ", ' ', ' ', ' '); printf("|\n");
+	printf("User: |"); ret_ft = ft_printf(" %c %c %c ", ' ', ' ', ' '); printf("|\n");
+	printf("Retours -> Orig: %d | User: %d\n\n", ret_orig, ret_ft);
+
+	// TEST 7
+	printf("[TEST 7]\n");
+	printf("Orig: |"); ret_orig = printf(" %c %c %c ", '1', '2', '3'); printf("|\n");
+	printf("User: |"); ret_ft = ft_printf(" %c %c %c ", '1', '2', '3'); printf("|\n");
+	printf("Retours -> Orig: %d | User: %d\n\n", ret_orig, ret_ft);
+
+	// TEST 8
+	printf("[TEST 8]\n");
+	printf("Orig: |"); ret_orig = printf(" %c %c %c ", '2', '1', 0); printf("|\n");
+	printf("User: |"); ret_ft = ft_printf(" %c %c %c ", '2', '1', 0); printf("|\n");
+	printf("Retours -> Orig: %d | User: %d\n\n", ret_orig, ret_ft);
+
+	// TEST 9
+	printf("[TEST 9]\n");
+	printf("Orig: |"); ret_orig = printf(" 0, '1', '2' "); printf("|\n"); // Correction visuelle pour correspondre à ton pattern
+	printf("Orig: |"); ret_orig = printf(" %c %c %c ", 0, '1', '2'); printf("|\n");
+	printf("User: |"); ret_ft = ft_printf(" %c %c %c ", 0, '1', '2'); printf("|\n");
+	printf("Retours -> Orig: %d | User: %d\n\n", ret_orig, ret_ft);
+
+	printf("=== FIN DES TESTS ===\n");
+	return (0);
+}*/

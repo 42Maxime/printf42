@@ -6,7 +6,7 @@
 #    By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/10/29 14:46:16 by mafouche          #+#    #+#              #
-#    Updated: 2026/11/02 17:14:27 by mafouche         ###   ########.fr        #
+#    Updated: 2026/11/02 17:24:26 by mafouche         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -29,7 +29,7 @@ all: $(NAME)
 $(NAME): $(OBJS)
 	$(AR) $(ARFLAGS) $(NAME) $(OBJS)
 
-%.o: %.c libft.h
+%.o: %.c ft_printf.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:

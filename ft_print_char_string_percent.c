@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 13:54:19 by mafouche          #+#    #+#             */
-/*   Updated: 2026/11/02 14:25:28 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/11/02 18:01:57 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,12 +17,14 @@ int	ft_print_string(char *s)
 	int	i;
 
 	i = 0;
+	if (!s)
+		return (ft_print_string("(NULL)"));
 	while(s[i])
 	{
 		write(1, &s[i], 1);
 		i++;
 	}
-	return (1);
+	return (i);
 }
 
 int	ft_print_char(int i)
