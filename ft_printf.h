@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 14:46:19 by mafouche          #+#    #+#             */
-/*   Updated: 2026/11/02 13:57:58 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/11/02 16:27:42 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,12 +18,12 @@
 # include <stdarg.h>
 # include "libft/libft.h"
 
-typedef struct s_list
-{
-	void			*content;
-	struct s_list	*next;
-}					t_list;
-
 int	ft_printf(const char *, ...);
+int	ft_print_string(char *s);
+int	ft_print_percent(char c);
+int	ft_print_char(int i);
+int	ft_print_integer(int i);
+int	ft_print_unsigned_decimal(unsigned int i);
+int	ft_print_hex(int n, char *base, char c);
 
 #endif
