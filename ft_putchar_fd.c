@@ -1,26 +1,23 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_isascii.c                                       :+:      :+:    :+:   */
+/*   ft_putchar_fd.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/13 14:00:08 by mafouche          #+#    #+#             */
-/*   Updated: 2026/10/15 14:08:29 by mafouche         ###   ########.fr       */
+/*   Created: 2026/10/22 15:39:01 by mafouche          #+#    #+#             */
+/*   Updated: 2026/11/03 11:26:33 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "ft_printf.h"
 
-int	ft_isascii(int c)
+void	ft_putchar_fd(char c, int fd)
 {
-	if (c >= 0 && c <= 127)
-		return (1);
-	return (0);
+	write(fd, &c, 1);
 }
 
 /*int main(void)
 {
-	printf("%d", ft_isascii(122));
-	return (0);
+	
 }*/

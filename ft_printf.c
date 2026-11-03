@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 14:46:24 by mafouche          #+#    #+#             */
-/*   Updated: 2026/11/02 18:21:05 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/11/03 17:10:57 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,28 +14,29 @@
 
 int	parser_v2(char c, va_list *args, int count)
 {
+	char	*base;
+	int		x;
+	int		*p;
+	int		*w;
+
+	w = 0;
+	base = "0123456789abcdef";
+	x = 0;
+	p = &x;
 	if (c == 'c')
 		count += ft_print_char(va_arg(*args, int));
 	else if (c == 's')
 		count += ft_print_string(va_arg(*args, char *));
 	else if (c == 'p')
-	{
-		write(1, "0x", 2);
-		count += ft_print_pointer(va_arg(*args, unsigned long long), "0123456789abcdef");
-	}
+		count += ft_print_pointer(va_arg(*args, unsigned long), base, p, w);
 	else if (c == 'd' || c == 'i')
 		count += ft_print_integer(va_arg(*args, int));
 	else if (c == 'u')
-		count += ft_print_unsigned_decimal(va_arg(*args, unsigned int));
+		count += ft_print_unsigned_decimal(va_arg(*args, unsigned int), p);
 	else if (c == 'x' || c == 'X')
-		count += ft_print_hex(va_arg(*args, unsigned int), "0123456789abcdef", c);
+		count += ft_print_hex(va_arg(*args, unsigned int), base, c, p);
 	else if (c == '%')
 		count += ft_print_percent('%');
-	else
-	{
-		write(1, "%", 1);
-		count++;
-	}
 	return (count);
 }
 
@@ -52,17 +53,42 @@ int	ft_printf(const char *format, ...)
 	{
 		if (format[i] == '%')
 		{
-			count += parser_v2(format[i + 1], &args, count);
+			count = parser_v2(format[i + 1], &args, count);
 			i++;
 		}
 		else
+		{
 			write(1, &format[i], 1);
+			count++;
+		}
 		i++;
-		count++;
 	}
 	va_end(args);
 	return (count);
 }
+
+/*int main(void)
+{
+	int a;
+	int	b;
+	char	s[] = "dawddad";
+
+	a = ft_printf("%p\n", s);
+	b = printf("%p\n", s);
+	printf("%d | %d", a, b);
+}*/
+/*int main()
+{
+	char	s[] = "maxime!";
+	//int	i = 12395;
+	int	a;
+	int	b;
+
+	a = printf("Bonjour dasadw %p\n\n", s);
+	b = ft_printf("Bonjour dasadw %p\n\n", s);
+
+	printf("Real : %d\nOwn : %d", a, b);
+}*/
 
 /*int	main()
 {

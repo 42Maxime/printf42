@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 14:41:22 by mafouche          #+#    #+#             */
-/*   Updated: 2026/11/02 18:06:43 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/11/03 17:09:02 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,27 +20,22 @@ int	ft_print_integer(int i)
 	j = 0;
 	s = ft_itoa(i);
 	ft_print_string(s);
-	while (s[i])
-		i++;
+	while (s[j])
+		j++;
 	free(s);
-	return (i);
+	return (j);
 }
 
-int	ft_print_unsigned_decimal(unsigned int i)
+int	ft_print_unsigned_decimal(unsigned int i, int *p)
 {
-	char	*s;
-	int		j;
-
-	j = 0;
-	s = ft_itoa(i);
-	ft_print_string(s);
-	while (s[i])
-		i++;
-	free(s);
-	return (i);
+	if (i > 9)
+		ft_print_unsigned_decimal((i / 10), p);
+	*p += 1;
+	ft_putchar_fd((i % 10) + '0', 1);
+	return (*p);
 }
 
-int	ft_print_hex(unsigned int n, char *base, char c)
+int	ft_print_hex(unsigned int n, char *base, char c, int *p)
 {
 	unsigned int		i;
 	unsigned int		j;
@@ -51,26 +46,51 @@ int	ft_print_hex(unsigned int n, char *base, char c)
 	j = ft_strlen(base2);
 	if (c == 'x')
 	{
-		if (n > i)
-			ft_print_hex(n / i, base, c);
+		if (n >= i)
+			ft_print_hex(n / i, base, c, p);
+		*p += 1;
 		ft_putchar_fd(base[n % i], 1);
 	}
 	else if (c == 'X')
 	{
-		if (n > i)
-			ft_print_hex(n / j, base2, c);
+		if (n >= i)
+			ft_print_hex(n / j, base2, c, p);
+		*p += 1;
 		ft_putchar_fd(base2[n % j], 1);
 	}
-	return (1);
+	return (*p);
 }
 
-int	ft_print_pointer(unsigned long long n, char *base)
+int	ft_print_pointer(unsigned long n, char *base, int *p, int *w)
 {
-	unsigned long long		i;
+	unsigned long	i;
 
+	if (w <= 0)
+	{
+		if (ft_check_nil(n, p) == 1)
+			return (5);
+	}
+	w += 1;
 	i = ft_strlen(base);
-	if (n > i)
-		ft_print_pointer(n / i, base);
+	if (n >= i)
+		ft_print_pointer(n / i, base, p, w);
+	*p += 1;
 	ft_putchar_fd(base[n % i], 1);
-	return (1);
+	return (*p);
+}
+
+
+int	ft_check_nil(unsigned long n, int *p)
+{
+	if (n == 0)
+	{
+		ft_print_string("(nil)");
+		return (1);
+	}
+	else
+	{
+		ft_print_string("0x");
+		*p += 2;
+		return (0);
+	}
 }

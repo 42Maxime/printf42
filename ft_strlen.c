@@ -1,43 +1,30 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_memcpy.c                                        :+:      :+:    :+:   */
+/*   ft_strlen.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/13 16:16:30 by mafouche          #+#    #+#             */
-/*   Updated: 2026/10/26 19:52:14 by mafouche         ###   ########.fr       */
+/*   Created: 2026/10/12 16:58:56 by mafouche          #+#    #+#             */
+/*   Updated: 2026/11/03 11:26:36 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "ft_printf.h"
 
-void	*ft_memcpy(void *dest, const void *src, size_t n)
+size_t	ft_strlen(const char *s)
 {
-	size_t			i;
-	unsigned char	*d;
-	unsigned char	*s;
+	size_t	i;
 
-	if (!dest && !src)
-		return (dest);
-	d = (unsigned char *)dest;
-	s = (unsigned char *)src;
 	i = 0;
-	while (i < n)
-	{
-		*d = *s;
-		d++;
-		s++;
+	while (s[i])
 		i++;
-	}
-	return (dest);
+	return (i);
 }
 
 /*int main(void)
 {
-	char dest[] = "test";
-	char src[] = "copy";
-	size_t n = 4;
+	char s[] = "1234test131";
 
-	printf("%s", (unsigned char *)ft_memcpy(dest, src, n));
+	printf("%ld", ft_strlen(s));
 }*/

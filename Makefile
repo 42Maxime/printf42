@@ -6,7 +6,7 @@
 #    By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/10/29 14:46:16 by mafouche          #+#    #+#              #
-#    Updated: 2026/11/02 17:24:26 by mafouche         ###   ########.fr        #
+#    Updated: 2026/11/03 11:48:50 by mafouche         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -20,7 +20,10 @@ ARFLAGS = rcs
 
 SRCS = ft_printf.c \
 	ft_print_char_string_percent.c \
-	ft_print_hex_pointer_integer.c
+	ft_print_hex_pointer_integer.c \
+	ft_itoa.c \
+	ft_strlen.c \
+	ft_putchar_fd.c
 
 OBJS = $(SRCS:.c=.o)
 

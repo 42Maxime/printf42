@@ -6,11 +6,11 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 14:25:24 by mafouche          #+#    #+#             */
-/*   Updated: 2026/11/02 14:43:42 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/11/03 11:26:29 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "ft_printf.h"
 
 static int	aa_nbrlen(int n)
 {
