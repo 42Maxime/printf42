@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 14:25:24 by mafouche          #+#    #+#             */
-/*   Updated: 2026/11/03 11:26:29 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/11/04 13:01:54 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,16 +92,3 @@ char	*ft_itoa(int n)
 	str = aa_putnumber(w, str);
 	return (str);
 }
-
-/*int main(void)
-{
-	int	nbr;
-	char *str;
-	
-	nbr = -2063831678;
-	str = ft_itoa(nbr);
-	printf("%s", str);
-	free(str);
-	return (0);
-}
-*/

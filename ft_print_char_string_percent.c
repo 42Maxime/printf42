@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 13:54:19 by mafouche          #+#    #+#             */
-/*   Updated: 2026/11/03 12:54:23 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/11/04 13:05:31 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int	ft_print_string(char *s)
 	i = 0;
 	if (!s)
 		return (ft_print_string("(null)"));
-	while(s[i])
+	while (s[i])
 	{
 		write(1, &s[i], 1);
 		i++;
@@ -30,7 +30,7 @@ int	ft_print_string(char *s)
 int	ft_print_char(int i)
 {
 	char	c;
-	
+
 	c = (unsigned char)i;
 	write(1, &c, 1);
 	return (1);

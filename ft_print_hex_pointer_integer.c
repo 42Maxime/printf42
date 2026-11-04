@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 14:41:22 by mafouche          #+#    #+#             */
-/*   Updated: 2026/11/03 17:09:02 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/11/04 13:05:40 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ int	ft_print_hex(unsigned int n, char *base, char c, int *p)
 	return (*p);
 }
 
-int	ft_print_pointer(unsigned long n, char *base, int *p, int *w)
+int	ft_print_pointer(unsigned long n, char *base, int *p, int w)
 {
 	unsigned long	i;
 
@@ -70,15 +70,13 @@ int	ft_print_pointer(unsigned long n, char *base, int *p, int *w)
 		if (ft_check_nil(n, p) == 1)
 			return (5);
 	}
-	w += 1;
 	i = ft_strlen(base);
 	if (n >= i)
-		ft_print_pointer(n / i, base, p, w);
+		ft_print_pointer(n / i, base, p, (w + 1));
 	*p += 1;
 	ft_putchar_fd(base[n % i], 1);
 	return (*p);
 }
-
 
 int	ft_check_nil(unsigned long n, int *p)
 {

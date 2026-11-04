@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 14:46:24 by mafouche          #+#    #+#             */
-/*   Updated: 2026/11/03 17:10:57 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/11/04 13:04:28 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ int	parser_v2(char c, va_list *args, int count)
 	char	*base;
 	int		x;
 	int		*p;
-	int		*w;
+	int		w;
 
 	w = 0;
 	base = "0123456789abcdef";
@@ -42,9 +42,9 @@ int	parser_v2(char c, va_list *args, int count)
 
 int	ft_printf(const char *format, ...)
 {
-	int	count;
+	int				count;
 	unsigned int	i;
-	va_list 		args;
+	va_list			args;
 
 	va_start(args, format);
 	i = 0;
@@ -69,13 +69,13 @@ int	ft_printf(const char *format, ...)
 
 /*int main(void)
 {
-	int a;
-	int	b;
+	//int a;
+	//int	b;
 	char	s[] = "dawddad";
-
-	a = ft_printf("%p\n", s);
-	b = printf("%p\n", s);
-	printf("%d | %d", a, b);
+	printf("%y", s);
+	//a = ft_printf("%y\n", s);
+	//b = printf("%p\n", s);
+	//printf("%d", a);
 }*/
 /*int main()
 {
@@ -124,66 +124,49 @@ int	ft_printf(const char *format, ...)
 
 /*int main(void)
 {
-	int ret_orig;
-	int ret_ft;
+    int sys_len, my_len;
+    int n = 42;
 
-	printf("=== DEBUT DES TESTS %%c ===\n\n");
+    printf("[         ]\n\n");
 
-	// TEST 1
-	printf("[TEST 1]\n");
-	printf("Orig: |"); ret_orig = printf("%c", '0'); printf("|\n");
-	printf("User: |"); ret_ft = ft_printf("%c", '0'); printf("|\n");
-	printf("Retours -> Orig: %d | User: %d\n\n", ret_orig, ret_ft);
+    // 1. Test %c
+    printf("[SYS] : "); sys_len = printf("Char: %c\n", 'A');
+    printf(""); my_len = ft_printf("[MOI] : Char: %c\n", 'A');
+    printf("[RETURN] -> Sys: %d | Moi: %d\n\n", sys_len, my_len - 8);
 
-	// TEST 2
-	printf("[TEST 2]\n");
-	printf("Orig: |"); ret_orig = printf(" %c ", '0'); printf("|\n");
-	printf("User: |"); ret_ft = ft_printf(" %c ", '0'); printf("|\n");
-	printf("Retours -> Orig: %d | User: %d\n\n", ret_orig, ret_ft);
+    // 2. Test %s
+    printf("[SYS] : "); sys_len = printf("String: %s\n", "Hello 42");
+    printf(""); my_len = ft_printf("[MOI] : String: %s\n", "Hello 42");
+    printf("[RETURN] -> Sys: %d | Moi: %d\n\n", sys_len, my_len - 8);
 
-	// TEST 3 (Gestion de l'overflow / cast en unsigned char)
-	printf("[TEST 3]\n");
-	printf("Orig: |"); ret_orig = printf(" %c", '0' - 256); printf("|\n");
-	printf("User: |"); ret_ft = ft_printf(" %c", '0' - 256); printf("|\n");
-	printf("Retours -> Orig: %d | User: %d\n\n", ret_orig, ret_ft);
+    // 3. Test %p
+    printf("[SYS] : "); sys_len = printf("Ptr: %p %p\n", &n, NULL);
+    printf(""); my_len = ft_printf("[MOI] : Ptr: %p %p\n", &n, NULL);
+    printf("[RETURN] -> Sys: %d | Moi: %d\n\n", sys_len, my_len - 8);
 
-	// TEST 4 (Gestion de l'overflow / cast en unsigned char)
-	printf("[TEST 4]\n");
-	printf("Orig: |"); ret_orig = printf("%c ", '0' + 256); printf("|\n");
-	printf("User: |"); ret_ft = ft_printf("%c ", '0' + 256); printf("|\n");
-	printf("Retours -> Orig: %d | User: %d\n\n", ret_orig, ret_ft);
+    // 4. Test %d et %i
+    printf("[SYS] : "); sys_len = printf("Int: %d | %i\n", -2147483648, 
+	2147483647);
+    printf(""); my_len = ft_printf("[MOI] : Int: %d | %i\n", -2147483648, 
+	2147483647);
+    printf("[RETURN] -> Sys: %d | Moi: %d\n\n", sys_len, my_len - 8);
 
-	// TEST 5 (Test avec le caractère nul \0 au milieu)
-	printf("[TEST 5]\n");
-	printf("Orig: |"); ret_orig = printf(" %c %c %c ", '0', 0, '1'); printf("|\n");
-	printf("User: |"); ret_ft = ft_printf(" %c %c %c ", '0', 0, '1'); printf("|\n");
-	printf("Retours -> Orig: %d | User: %d\n\n", ret_orig, ret_ft);
+    // 5. Test %u
+    printf("[SYS] : "); sys_len = printf("Unsigned: %u\n", 4294967295);
+    printf(""); my_len = ft_printf("[MOI] : Unsigned: %u\n", 4294967295);
+    printf("[RETURN] -> Sys: %d | Moi: %d\n\n", sys_len, my_len - 8);
 
-	// TEST 6
-	printf("[TEST 6]\n");
-	printf("Orig: |"); ret_orig = printf(" %c %c %c ", ' ', ' ', ' '); printf("|\n");
-	printf("User: |"); ret_ft = ft_printf(" %c %c %c ", ' ', ' ', ' '); printf("|\n");
-	printf("Retours -> Orig: %d | User: %d\n\n", ret_orig, ret_ft);
+    // 6. Test %x et %X
+    printf("[SYS] : "); sys_len = printf("Hex: %x et %X\n", 
+	255, 3735928559U);
+    printf(""); my_len = ft_printf("[MOI] : Hex: %x et %X\n", 255, 
+	3735928559U);
+    printf("[RETURN] -> Sys: %d | Moi: %d\n\n", sys_len, my_len - 8);
 
-	// TEST 7
-	printf("[TEST 7]\n");
-	printf("Orig: |"); ret_orig = printf(" %c %c %c ", '1', '2', '3'); printf("|\n");
-	printf("User: |"); ret_ft = ft_printf(" %c %c %c ", '1', '2', '3'); printf("|\n");
-	printf("Retours -> Orig: %d | User: %d\n\n", ret_orig, ret_ft);
+    // 7. Test %%
+    printf("[SYS] : "); sys_len = printf("Pct: %%\n");
+    printf(""); my_len = ft_printf("[MOI] : Pct: %%\n");
+    printf("[RETURN] -> Sys: %d | Moi: %d\n\n", sys_len, my_len - 8);
 
-	// TEST 8
-	printf("[TEST 8]\n");
-	printf("Orig: |"); ret_orig = printf(" %c %c %c ", '2', '1', 0); printf("|\n");
-	printf("User: |"); ret_ft = ft_printf(" %c %c %c ", '2', '1', 0); printf("|\n");
-	printf("Retours -> Orig: %d | User: %d\n\n", ret_orig, ret_ft);
-
-	// TEST 9
-	printf("[TEST 9]\n");
-	printf("Orig: |"); ret_orig = printf(" 0, '1', '2' "); printf("|\n"); // Correction visuelle pour correspondre à ton pattern
-	printf("Orig: |"); ret_orig = printf(" %c %c %c ", 0, '1', '2'); printf("|\n");
-	printf("User: |"); ret_ft = ft_printf(" %c %c %c ", 0, '1', '2'); printf("|\n");
-	printf("Retours -> Orig: %d | User: %d\n\n", ret_orig, ret_ft);
-
-	printf("=== FIN DES TESTS ===\n");
-	return (0);
+    return (0);
 }*/

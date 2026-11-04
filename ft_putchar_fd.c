@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/22 15:39:01 by mafouche          #+#    #+#             */
-/*   Updated: 2026/11/03 11:26:33 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/11/04 13:02:16 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,3 @@ void	ft_putchar_fd(char c, int fd)
 {
 	write(fd, &c, 1);
 }
-
-/*int main(void)
-{
-	
-}*/
