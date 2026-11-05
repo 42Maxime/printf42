@@ -6,24 +6,30 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 14:41:22 by mafouche          #+#    #+#             */
-/*   Updated: 2026/11/04 13:05:40 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/11/05 12:43:04 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_print_integer(int i)
+int	ft_print_integer(int i, int *p)
 {
-	char	*s;
-	int		j;
-
-	j = 0;
-	s = ft_itoa(i);
-	ft_print_string(s);
-	while (s[j])
-		j++;
-	free(s);
-	return (j);
+	if (i == -2147483648)
+	{
+		write(1, "-2147483648", 11);
+		return (11);
+	}
+	if (i < 0)
+	{
+		i *= -1;
+		ft_putchar_fd('-', 1);
+		*p += 1;
+	}
+	if (i > 9)
+		ft_print_integer(i / 10, p);
+	*p += 1;
+	ft_putchar_fd((i % 10) + '0', 1);
+	return (*p);
 }
 
 int	ft_print_unsigned_decimal(unsigned int i, int *p)

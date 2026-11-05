@@ -2,7 +2,23 @@
 
 ## Description
 
-ft_printf is a copy of the real printf function, all flag wasnt implemented, only those are working : %c / %s / %p / %d / %i / %u / %x / %X / %%
+My ft_printf is a copy of the real printf function, all flag wasnt implemented, only those are working :
+
+(%c) : print charactere
+(%s) : print a string
+(%p) : print a pointer
+(%d) : print decimal
+(%i) : print integer
+(%u) : print unsigned integer
+(%x) : print hex in lowercase
+(%X) : print hex in uppercase
+(%%) : print a '%'
+
+Detailed explaination :
+
+When you use ft_printf, he will look in the string if there is a '%'.
+If he find one, he will call parserv2 with 'i + 1' which is your charactere after the '%'.
+And he will check if it is the charactere 'c', 's' etc .. and then call the right function to print it!!
 
 ## Instructions
 

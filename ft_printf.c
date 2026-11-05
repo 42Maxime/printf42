@@ -6,7 +6,7 @@
 /*   By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 14:46:24 by mafouche          #+#    #+#             */
-/*   Updated: 2026/11/04 13:04:28 by mafouche         ###   ########.fr       */
+/*   Updated: 2026/11/05 12:45:36 by mafouche         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ int	parser_v2(char c, va_list *args, int count)
 	else if (c == 'p')
 		count += ft_print_pointer(va_arg(*args, unsigned long), base, p, w);
 	else if (c == 'd' || c == 'i')
-		count += ft_print_integer(va_arg(*args, int));
+		count += ft_print_integer(va_arg(*args, int), p);
 	else if (c == 'u')
 		count += ft_print_unsigned_decimal(va_arg(*args, unsigned int), p);
 	else if (c == 'x' || c == 'X')
@@ -66,29 +66,6 @@ int	ft_printf(const char *format, ...)
 	va_end(args);
 	return (count);
 }
-
-/*int main(void)
-{
-	//int a;
-	//int	b;
-	char	s[] = "dawddad";
-	printf("%y", s);
-	//a = ft_printf("%y\n", s);
-	//b = printf("%p\n", s);
-	//printf("%d", a);
-}*/
-/*int main()
-{
-	char	s[] = "maxime!";
-	//int	i = 12395;
-	int	a;
-	int	b;
-
-	a = printf("Bonjour dasadw %p\n\n", s);
-	b = ft_printf("Bonjour dasadw %p\n\n", s);
-
-	printf("Real : %d\nOwn : %d", a, b);
-}*/
 
 /*int	main()
 {
@@ -130,43 +107,43 @@ int	ft_printf(const char *format, ...)
     printf("[         ]\n\n");
 
     // 1. Test %c
-    printf("[SYS] : "); sys_len = printf("Char: %c\n", 'A');
-    printf(""); my_len = ft_printf("[MOI] : Char: %c\n", 'A');
-    printf("[RETURN] -> Sys: %d | Moi: %d\n\n", sys_len, my_len - 8);
+    printf("[REAL] : "); sys_len = printf("Char: %c\n", 'A');
+    printf(""); my_len = ft_printf("[MINE] : Char: %c\n", 'A');
+    printf("[RETURN] -> Real: %d | MINE: %d\n\n", sys_len, my_len - 9);
 
     // 2. Test %s
-    printf("[SYS] : "); sys_len = printf("String: %s\n", "Hello 42");
-    printf(""); my_len = ft_printf("[MOI] : String: %s\n", "Hello 42");
-    printf("[RETURN] -> Sys: %d | Moi: %d\n\n", sys_len, my_len - 8);
+    printf("[REAL] : "); sys_len = printf("String: %s\n", "Hello 42");
+    printf(""); my_len = ft_printf("[MINE] : String: %s\n", "Hello 42");
+    printf("[RETURN] -> Real: %d | MINE: %d\n\n", sys_len, my_len - 9);
 
     // 3. Test %p
-    printf("[SYS] : "); sys_len = printf("Ptr: %p %p\n", &n, NULL);
-    printf(""); my_len = ft_printf("[MOI] : Ptr: %p %p\n", &n, NULL);
-    printf("[RETURN] -> Sys: %d | Moi: %d\n\n", sys_len, my_len - 8);
+    printf("[REAL] : "); sys_len = printf("Ptr: %p %p\n", &n, NULL);
+    printf(""); my_len = ft_printf("[MINE] : Ptr: %p %p\n", &n, NULL);
+    printf("[RETURN] -> Real: %d | MINE: %d\n\n", sys_len, my_len - 9);
 
     // 4. Test %d et %i
-    printf("[SYS] : "); sys_len = printf("Int: %d | %i\n", -2147483648, 
+    printf("[REAL] : "); sys_len = printf("Int: %d | %i\n", -2147483648, 
 	2147483647);
-    printf(""); my_len = ft_printf("[MOI] : Int: %d | %i\n", -2147483648, 
+    printf(""); my_len = ft_printf("[MINE] : Int: %d | %i\n", -2147483648, 
 	2147483647);
-    printf("[RETURN] -> Sys: %d | Moi: %d\n\n", sys_len, my_len - 8);
+    printf("[RETURN] -> Real: %d | MINE: %d\n\n", sys_len, my_len - 9);
 
     // 5. Test %u
-    printf("[SYS] : "); sys_len = printf("Unsigned: %u\n", 4294967295);
-    printf(""); my_len = ft_printf("[MOI] : Unsigned: %u\n", 4294967295);
-    printf("[RETURN] -> Sys: %d | Moi: %d\n\n", sys_len, my_len - 8);
+    printf("[REAL] : "); sys_len = printf("Unsigned: %u\n", 4294967295);
+    printf(""); my_len = ft_printf("[MINE] : Unsigned: %u\n", 4294967295);
+    printf("[RETURN] -> Real: %d | MINE: %d\n\n", sys_len, my_len - 9);
 
     // 6. Test %x et %X
-    printf("[SYS] : "); sys_len = printf("Hex: %x et %X\n", 
+    printf("[REAL] : "); sys_len = printf("Hex: %x et %X\n", 
 	255, 3735928559U);
-    printf(""); my_len = ft_printf("[MOI] : Hex: %x et %X\n", 255, 
+    printf(""); my_len = ft_printf("[MINE] : Hex: %x et %X\n", 255, 
 	3735928559U);
-    printf("[RETURN] -> Sys: %d | Moi: %d\n\n", sys_len, my_len - 8);
+    printf("[RETURN] -> Real: %d | MINE: %d\n\n", sys_len, my_len - 9);
 
     // 7. Test %%
-    printf("[SYS] : "); sys_len = printf("Pct: %%\n");
-    printf(""); my_len = ft_printf("[MOI] : Pct: %%\n");
-    printf("[RETURN] -> Sys: %d | Moi: %d\n\n", sys_len, my_len - 8);
+    printf("[REAL] : "); sys_len = printf("Pct: %%\n");
+    printf(""); my_len = ft_printf("[MINE] : Pct: %%\n");
+    printf("[RETURN] -> Real: %d | MINE: %d\n\n", sys_len, my_len - 9);
 
     return (0);
 }*/

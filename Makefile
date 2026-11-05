@@ -6,11 +6,11 @@
 #    By: mafouche <mafouche@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/10/29 14:46:16 by mafouche          #+#    #+#              #
-#    Updated: 2026/11/03 11:48:50 by mafouche         ###   ########.fr        #
+#    Updated: 2026/11/04 14:12:34 by mafouche         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = libftprintf.a 
+NAME = libftprintf.a
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
